@@ -40,6 +40,24 @@ Developed seven business-ready materialized views:
 - Returns analysis
 - Shipping performance
 
-## 4. Business Intelligence Dashboard
 
-An interactive Databricks AI/BI dashboard was developed to visualise key business metrics, sales trends, regional performance and profitability.
+## 4 Data Architecture
+
+```mermaid
+flowchart TD
+    A[Global Superstore CSV Files] --> B[Unity Catalog Volumes]
+    B --> C[Bronze - Auto Loader]
+    C --> D[Silver - Cleaning and Validation]
+    D --> E[Gold - Business Aggregations]
+    E --> F[Databricks AI/BI Dashboard]
+
+    G[Lakeflow Jobs] -.-> C
+    G -.-> D
+    G -.-> E
+
+    style C fill:#CD7F32,color:#fff
+    style D fill:#C0C0C0,color:#222
+    style E fill:#FFD700,color:#222
+    style F fill:#2563EB,color:#fff
+    style G fill:#7C3AED,color:#fff
+```
